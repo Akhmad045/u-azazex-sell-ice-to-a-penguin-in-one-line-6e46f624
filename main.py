@@ -150,9 +150,11 @@ def gate_ok(line):
     Length is measured in characters (code points), matching the
     sealed scorer's UTF-8 text check; the pick is 157 characters
     and 159 bytes (one em dash), so characters and bytes differ by
-    two and the gate counts characters.
+    two and the gate counts characters. The scorer also refuses a
+    line that is only white space, so that is refused here too
+    rather than relying on the padding check alone.
     """
-    if not line or len(line) > 199:
+    if not line or not line.strip() or len(line) > 199:
         return False
     if line.strip() != line or "\n" in line or "\r" in line:
         return False
